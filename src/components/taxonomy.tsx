@@ -35,9 +35,24 @@ const Taxonomy: FC<Props> = ({ data, postType, categories, sidebar }) => {
           /* Full gradient when no photo is set in WordPress */
           <>
             <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900" />
-            <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="absolute right-40 -bottom-10 w-48 h-48 rounded-full bg-white/5" />
-            <div className="absolute -left-10 bottom-0 w-56 h-56 rounded-full bg-blue-700/20" />
+            {/* Mountain range outline — decorative, bottom-anchored */}
+            <svg
+              className="absolute bottom-0 left-0 w-full opacity-10"
+              viewBox="0 0 1440 160"
+              preserveAspectRatio="none"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0 160 L180 60 L300 110 L460 20 L580 90 L720 0 L860 80 L980 30 L1100 100 L1260 40 L1440 90 L1440 160 Z"
+                fill="white"
+              />
+              <path
+                d="M0 160 L120 100 L220 130 L360 70 L480 120 L600 50 L740 110 L860 55 L1000 120 L1140 65 L1300 115 L1440 75 L1440 160 Z"
+                fill="white"
+                opacity="0.5"
+              />
+            </svg>
           </>
         )}
         <Container className="relative z-10 text-white py-12">

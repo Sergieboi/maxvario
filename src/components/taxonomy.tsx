@@ -20,18 +20,31 @@ type Props = {
 };
 
 const Taxonomy: FC<Props> = ({ data, postType, categories, sidebar }) => {
+  const hasImage = !!data.taxonomy.image;
+
   return (
     <div className="mt-24">
       <div
-        className="flex items-center bg-cover bg-center bg-no-repeat bg-fixed min-h-64 relative"
-        style={{
-          backgroundImage: `url(${data.taxonomy.image})`,
-        }}
+        className={`flex items-center bg-cover bg-center bg-no-repeat min-h-72 relative overflow-hidden${hasImage ? "" : " bg-blue-900"}`}
+        style={hasImage ? { backgroundImage: `url(${data.taxonomy.image})` } : undefined}
       >
-        <div className="z-10 bg-opacity-60 bg-black absolute top-0 left-0 w-full h-full"></div>
-        <Container className="relative z-20 text-white">
-          <h1 className="text-4xl  font-bold">{data.taxonomy.term}</h1>
-          <p className="text-lg">{data.taxonomy.description}</p>
+        {hasImage ? (
+          /* Blue-tinted gradient over photo — keeps brand feel */
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-blue-900/50 to-black/40" />
+        ) : (
+          /* Full gradient when no photo is set in WordPress */
+          <>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900" />
+            <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/5" />
+            <div className="absolute right-40 -bottom-10 w-48 h-48 rounded-full bg-white/5" />
+            <div className="absolute -left-10 bottom-0 w-56 h-56 rounded-full bg-blue-700/20" />
+          </>
+        )}
+        <Container className="relative z-10 text-white py-12">
+          <h1 className="text-4xl font-bold mb-1">{data.taxonomy.term}</h1>
+          {data.taxonomy.description && (
+            <p className="text-lg text-blue-200 max-w-2xl">{data.taxonomy.description}</p>
+          )}
         </Container>
       </div>
       <div className="bg-primary py-4">

@@ -1,6 +1,6 @@
 import { Locale } from "./types/misc";
 export const SITE_URL = 'https://www.maxvario.com';
-export const MAPS_KEY = 'AIzaSyBS-TWoQTH2OM6TSmV8QIj95NB01nre-Y0';
+export const MAPS_KEY = 'AIzaSyCxnWy5GuY0fcZ8og1-gl_V33TaTx7G0oc';
 export const MAP_ID = '80c93426ec151eba';
 export const GOOGLE_ANALYTICS_ID = 'G-08V64FJB6L';
 export const LOCALES = ['de', 'en', 'es', 'fr', 'it'] as const;

@@ -249,6 +249,8 @@
       "title": "Filtrer les courses et événements",
       "filter": "Filtre"
     },
+    "upcoming": "À venir",
+    "past": "Passées",
     "listView": "Vue liste",
     "clickOnMarker": "Cliquez sur un marqueur pour voir les détails de la course",
     "map": {

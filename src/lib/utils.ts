@@ -1,27 +1,28 @@
 import { Block, MVRace } from "./types/misc";
 
-// Newest year first, then January to December within each year.
-// Races without a valid date go last.
-export function sortByRaceDate(data: MVRace[]) {
-  const rank = (race: MVRace) => {
-    const date = new Date(race.start_date);
-    if (isNaN(date.getTime())) return { year: -Infinity, time: 0 };
-    return { year: date.getFullYear(), time: date.getTime() };
-  };
+// A race is past once its last day is before today.
+export function splitByRaceDate(data: MVRace[], today = new Date()) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const todayKey = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const lastDay = (race: MVRace) =>
+    (race.end_date || race.start_date || "").substring(0, 10);
+  const isPast = (race: MVRace) => !!lastDay(race) && lastDay(race) < todayKey;
+  const byStart = (a: MVRace, b: MVRace) =>
+    (a.start_date || "9999").localeCompare(b.start_date || "9999");
 
-  return [...data].sort((a, b) => {
-    const first = rank(a);
-    const second = rank(b);
-    if (first.year !== second.year) return first.year > second.year ? -1 : 1;
-    return first.time - second.time;
-  });
+  return {
+    // soonest first
+    upcoming: data.filter((race) => !isPast(race)).sort(byStart),
+    // most recent first
+    past: data.filter(isPast).sort((a, b) => byStart(b, a)),
+  };
 }
 
-export function groupAndSortByDate(data: MVRace[]) {
-  // Group by year and month, keeping the sorted order
+// Group by year and month, keeping the order of the input
+export function groupByMonth(data: MVRace[]) {
   const grouped: Record<string, MVRace[]> = {};
 
-  sortByRaceDate(data).forEach((item) => {
+  data.forEach((item) => {
     const date = new Date(item.start_date);
     if (isNaN(date.getTime())) return;
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(

@@ -249,6 +249,8 @@
       "title": "Filter Races & Events",
       "filter": "Filter"
     },
+    "upcoming": "Upcoming",
+    "past": "Past races",
     "listView": "List View",
     "map": {
       "clickOnMarker": "Click on any race to subscribe for updates."

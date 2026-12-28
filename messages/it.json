@@ -249,6 +249,8 @@
       "title": "Filtra Gare & Eventi",
       "filter": "Filtro"
     },
+    "upcoming": "In programma",
+    "past": "Passate",
     "listView": "Vista Lista",
     "clickOnMarker": "Clicca su un marcatore per visualizzare i dettagli",
     "map": {

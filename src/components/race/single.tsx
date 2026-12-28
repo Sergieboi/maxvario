@@ -8,7 +8,7 @@ import Blocks from "../shared/blocks/blocks";
 import Sidebar from "../blog/sidebar";
 import Comments from "../blog/comments";
 import RaceSubscription from "./subscribe";
-import { formatDateRange } from "@/lib/utils";
+import { formatDateRange, formatDay } from "@/lib/utils";
 import SocialLinks from "./social-links";
 import ShareButtons from "../shared/share";
 import { SITE_URL } from "@/lib/constants";
@@ -48,7 +48,7 @@ const SingleRace: FC<Props> = ({ race, sidebar }) => {
         <span className="text-sm">
           {formatDateRange(race.registration_date, race.registration_end_date)
             .filter((d) => d)
-            .map((d) => new Date(d).toLocaleDateString())
+            .map(formatDay)
             .join(" - ")}
         </span>
       ),

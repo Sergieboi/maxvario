@@ -13,7 +13,7 @@ import {
 } from "@nextui-org/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { formatDateRange } from "@/lib/utils";
+import { formatDateRange, formatDay } from "@/lib/utils";
 
 type Props = CardProps & {
   race: MVRace;
@@ -50,7 +50,7 @@ const RaceCard: FC<Props> = ({ race, ...props }) => {
           <Chip color="success" size="sm" variant="flat">
             {formatDateRange(race.start_date, race.end_date)
               .filter((d) => d)
-              .map((d) => new Date(d).toLocaleDateString())
+              .map(formatDay)
               .join(" - ")}
           </Chip>
           {race.excerpt && (

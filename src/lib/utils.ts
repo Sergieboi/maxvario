@@ -53,6 +53,12 @@ export function formatDateRange(start: string | undefined, end: string | undefin
   return result;
 }
 
+// "YYYY-MM-DD" is parsed as UTC midnight, so it has to be formatted in UTC
+// too. Otherwise visitors west of UTC see the day before.
+export function formatDay(day: string) {
+  return new Date(day).toLocaleDateString(undefined, { timeZone: "UTC" });
+}
+
 export const extractBlockInnerHTML = (blocks: Array<Block>): string => {
   return blocks.map((block) => block.innerHTML).join(" ");
 }

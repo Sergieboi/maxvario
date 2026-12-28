@@ -1,6 +1,6 @@
 "use client";
 import { MVRace } from "@/lib/types/misc";
-import { formatDateRange } from "@/lib/utils";
+import { formatDateRange, formatDay } from "@/lib/utils";
 import { Avatar, Chip } from "@nextui-org/react";
 import { FC } from "react";
 
@@ -22,7 +22,7 @@ const RaceDateChip: FC<{ race: MVRace }> = ({ race }) => {
       <span className="leading-4 font-semibold">
         {formatDateRange(race.start_date, race.end_date)
           .filter((d) => d)
-          .map((d) => new Date(d).toLocaleDateString())
+          .map(formatDay)
           .join(" - ")}
       </span>
     </Chip>

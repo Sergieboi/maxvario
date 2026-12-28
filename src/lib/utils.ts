@@ -1,10 +1,27 @@
 import { Block, MVRace } from "./types/misc";
 
+// Newest year first, then January to December within each year.
+// Races without a valid date go last.
+export function sortByRaceDate(data: MVRace[]) {
+  const rank = (race: MVRace) => {
+    const date = new Date(race.start_date);
+    if (isNaN(date.getTime())) return { year: -Infinity, time: 0 };
+    return { year: date.getFullYear(), time: date.getTime() };
+  };
+
+  return [...data].sort((a, b) => {
+    const first = rank(a);
+    const second = rank(b);
+    if (first.year !== second.year) return first.year > second.year ? -1 : 1;
+    return first.time - second.time;
+  });
+}
+
 export function groupAndSortByDate(data: MVRace[]) {
-  // Step 1: Group objects by year and month
+  // Group by year and month, keeping the sorted order
   const grouped: Record<string, MVRace[]> = {};
 
-  data.forEach((item) => {
+  sortByRaceDate(data).forEach((item) => {
     const date = new Date(item.start_date);
     if (isNaN(date.getTime())) return;
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
@@ -18,18 +35,7 @@ export function groupAndSortByDate(data: MVRace[]) {
     grouped[key].push(item);
   });
 
-  // Step 2: Sort keys
-  const sortedKeys = Object.keys(grouped).sort(
-    (a, b) => new Date(a).getTime() - new Date(b).getTime()
-  );
-
-  // Step 3: Build the sorted result
-  const result = sortedKeys.map((key) => ({
-    key, // year-month
-    items: grouped[key], // grouped objects
-  }));
-
-  return result;
+  return Object.entries(grouped).map(([key, items]) => ({ key, items }));
 }
 
 export function capitalize(s: string) {

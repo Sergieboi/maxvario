@@ -5,7 +5,7 @@ import { Map, useMap } from "@vis.gl/react-google-maps";
 import { MAP_ID } from "@/lib/constants";
 import { CalendarResponse, MVRace } from "@/lib/types/misc";
 import SummaryCard from "./summary-card";
-import { groupAndSortByDate } from "@/lib/utils";
+import { groupAndSortByDate, sortByRaceDate } from "@/lib/utils";
 import MarkerWithInfoWindow from "./marker-with-infowindow";
 import { Button } from "@nextui-org/react";
 import MapFilter from "./filter";
@@ -119,7 +119,7 @@ const MainMap: FC<CalendarResponse> = ({ calendar, filter_options }) => {
       </div>
       <Container className="py-20">
         <div className="flex flex-wrap gap-4" id="list-view">
-          {data?.map((event, index) => (
+          {sortByRaceDate(data ?? []).map((event, index) => (
             <div
               key={index}
               className="upcoming-card flex w-full md:w-[calc(50%-8px)] lg:w-[calc(33.33%-10px)] xl:w-[calc(25%-12px)] 2xl:w-[calc(20%-12.8px)]"

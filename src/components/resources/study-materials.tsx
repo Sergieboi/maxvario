@@ -4,10 +4,12 @@ import { FC } from "react";
 import Link from "next/link";
 import Container from "@/components/shared/container";
 import { RESOURCES, Category } from "@/components/resources/resource-data";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const ResourceCard: FC<{ resource: typeof RESOURCES[0]; freeLabel: string; openLabel: string }> = ({ resource, freeLabel, openLabel }) => {
   const isExternal = resource.url !== "#";
+  const locale = useLocale() as keyof NonNullable<typeof resource.translations>;
+  const description = resource.translations?.[locale] ?? resource.description;
 
   return (
     <a
@@ -71,7 +73,7 @@ const ResourceCard: FC<{ resource: typeof RESOURCES[0]; freeLabel: string; openL
       {/* Details */}
       <div className="flex flex-col gap-3 p-5 flex-1">
         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed flex-1">
-          {resource.description}
+          {description}
         </p>
         <div className="flex items-center justify-between">
           {resource.platform && (

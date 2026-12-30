@@ -4,6 +4,8 @@ export type Resource = {
   title: string;
   author?: string;
   description: string;
+  // Optional translations, keyed by locale. English `description` is the fallback.
+  translations?: Partial<Record<"de" | "es" | "fr" | "it", string>>;
   category: Category;
   url: string;
   free: boolean;
@@ -348,6 +350,23 @@ export const RESOURCES: Resource[] = [
     free: true,
     platform: "iOS & Android",
     image: "https://www.komoot.com/images/og-images/og-image-default.png",
+  },
+  {
+    title: "OutDare",
+    author: "Thomas Agaraté",
+    description: "OutDare is a free paragliding app for iPhone and Android, with no ads. It shows launches and landings on a map and tells you whether each launch looks flyable over the next 7 days, based on your own wind limits. Handy for choosing where to hike up and fly. Made by Thomas Agaraté, a paragliding pilot from Lisbon, Portugal.",
+    translations: {
+      de: "OutDare ist eine kostenlose, werbefreie Gleitschirm-App für iPhone und Android. Sie zeigt Start- und Landeplätze auf einer Karte und sagt dir für die nächsten 7 Tage, ob ein Startplatz fliegbar aussieht, basierend auf deinen eigenen Windgrenzen. Praktisch, um zu entscheiden, wo du für Hike & Fly aufsteigst. Entwickelt von Thomas Agaraté, einem Gleitschirmpiloten aus Lissabon, Portugal.",
+      es: "OutDare es una aplicación de parapente gratuita y sin anuncios para iPhone y Android. Muestra despegues y aterrizajes en un mapa y te indica si cada despegue parece volable durante los próximos 7 días, según tus propios límites de viento. Muy práctica para elegir dónde subir a pie y volar. Creada por Thomas Agaraté, piloto de parapente de Lisboa, Portugal.",
+      fr: "OutDare est une application de parapente gratuite et sans publicité pour iPhone et Android. Elle affiche les décollages et les atterrissages sur une carte et indique si chaque décollage semble volable au cours des 7 prochains jours, selon vos propres limites de vent. Pratique pour choisir où monter à pied et voler. Créée par Thomas Agaraté, un parapentiste de Lisbonne, au Portugal.",
+      it: "OutDare è un'app di parapendio gratuita e senza pubblicità per iPhone e Android. Mostra decolli e atterraggi su una mappa e indica se ogni decollo sembra volabile nei prossimi 7 giorni, in base ai tuoi limiti di vento. Comoda per scegliere dove salire a piedi e volare. Creata da Thomas Agaraté, pilota di parapendio di Lisbona, Portogallo.",
+    },
+    category: "app",
+    url: "https://outdare.app/",
+    free: true,
+    platform: "iOS & Android",
+    image: "https://outdare.app/logos/RADAR_BLACK.png",
+    logoOnLight: true,
   },
 
   // ── Courses ──────────────────────────────────────────────────────────────
